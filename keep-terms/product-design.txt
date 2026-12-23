@@ -1,0 +1,79 @@
+# Product and design terms. Use this file when the readers design products.
+# Apply it with: --keep keep-terms/product-design.txt
+# This is a starter set. Add and delete terms to fit your readers.
+
+alt text
+body text
+button label
+color contrast
+color contrast ratio
+color palette
+color scheme
+colour contrast
+colour contrast ratio
+colour palette
+colour scheme
+component library
+design brief
+design process
+design review
+design system
+design team
+design token
+dialog box
+empty state
+font size
+font weight
+form field
+gesture control
+grid layout
+heading level
+hover state
+image file
+information architecture
+interaction design
+interface design
+line height
+navigation bar
+navigation menu
+page layout
+page title
+product design
+product design team
+product designer
+product roadmap
+progress bar
+screen reader
+screen size
+tab bar
+touch screen
+touch target
+touch target size
+usability test
+user flow
+user interview
+user journey
+user journey map
+user need
+user persona
+user story
+affordance
+breadcrumb
+colorway
+gamification
+grayscale
+greyscale
+kerning
+letterform
+lightbox
+moodboard
+pictogram
+skeuomorphic
+storyboarding
+swimlane
+tappable
+touchpoint
+vectorize
+wayfinding
+wireframing
+wordmark

@@ -1,0 +1,77 @@
+# Health terms.
+# Disclaimer: the author of this file has no health background, and no health
+# professional reviewed this list of terms. It is here only as an example of
+# how keep terms can be used for a specific subject.
+# Apply it with: --keep keep-terms/health.txt
+# Use it only when the readers are health professionals.
+
+blood cell
+blood cell count
+blood clot
+blood flow
+blood glucose
+blood glucose level
+blood sample
+blood sugar level
+blood vessel
+body mass index
+bone density
+bone marrow
+bone marrow transplant
+brain damage
+breast cancer screening
+cancer cell
+care plan
+cell division
+dose range
+drug interaction
+drug trial
+heart failure
+heart rate variability
+hip replacement
+infection control
+kidney disease
+kidney failure
+liver disease
+lung disease
+lung function
+mortality rate
+muscle mass
+patient record
+patient safety
+risk factor
+sleep apnea
+sleep apnoea
+sleep pattern
+stem cell
+stem cell research
+stem cell transplant
+stress test
+surgery date
+symptom checker
+vaccine dose
+vital signs
+anaesthetist
+angiogram
+anticoagulant
+antihistamine
+comorbidities
+comorbidity
+contraindicated
+contraindication
+electrocardiogram
+epidemiologist
+gynaecology
+haemoglobin
+immunisation
+immunocompromised
+immunosuppressant
+intramuscular
+ketosis
+mammogram
+neurodivergent
+neurodiversity
+paediatrician
+perioperative
+pharmacokinetics
+telehealth

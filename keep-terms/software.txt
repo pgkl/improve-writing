@@ -1,0 +1,320 @@
+# Software, AI and data terms. Use this file when the readers build software.
+# Apply it with: --keep keep-terms/software.txt
+# This is a starter set. Add and delete terms to fit your readers.
+
+access control
+access token
+admin panel
+ai agent
+api endpoint
+api key
+attention head
+audit log
+bug report
+build system
+business intelligence
+cloud storage
+code base
+code block
+code review
+column chart
+command line
+command line interface
+command line tool
+commit message
+confidence interval
+content management system
+context window
+control group
+control panel
+correlation coefficient
+data analysis
+data catalog
+data dictionary
+data governance
+data lake
+data mart
+data model
+data pipeline
+data point
+data privacy
+data quality
+data science
+data scientist
+data set
+data source
+data type
+data visualisation
+data visualization
+data warehouse
+database schema
+database table
+decision tree
+dependency graph
+design pattern
+disk space
+domain name
+domain name system
+environment variable
+error bar
+error code
+error handling
+error message
+error rate
+feature extraction
+feature flag
+file format
+file path
+file system
+foreign key
+garbage collection
+garbage collector
+hash table
+health check
+http request
+http status code
+identity provider
+image recognition
+integration test
+ip address
+issue tracker
+knowledge base
+knowledge graph
+landing page
+language model
+learning rate
+load balancer
+load time
+log file
+loss function
+machine learning
+machine learning algorithm
+machine learning model
+memory leak
+merge conflict
+merge request
+message queue
+model weights
+network traffic
+object storage
+package manager
+page load time
+probability distribution
+prompt engineering
+pull request
+query language
+race condition
+rate limit
+regression analysis
+regression model
+regression test
+release notes
+request body
+rest api
+rest api endpoint
+reward model
+root cause
+root directory
+sample size
+search engine optimisation
+search engine optimization
+security patch
+service account
+service level agreement
+significance level
+software development kit
+software engineer
+source code
+source control
+source file
+speech recognition
+stack trace
+status code
+style guide
+support ticket
+syntax error
+system administrator
+system prompt
+test case
+test coverage
+test suite
+time series
+time series analysis
+time series data
+token limit
+tool call
+training data
+training run
+training set
+treatment group
+type system
+unit test
+unit test suite
+user account
+user experience
+user experience design
+user input
+user interface
+user interface design
+user research
+validation set
+vector database
+version control
+version control system
+web app
+web server
+web service
+anonymization
+anonymize
+async
+autocomplete
+autoencoder
+autoregressive
+autoscaling
+backlink
+backport
+backpropagation
+barplot
+bigram
+bitmask
+boxplot
+breakpoint
+bytecode
+changelog
+checksum
+codebase
+collinearity
+covariate
+cron
+datapoint
+debounce
+debugger
+dedupe
+deduplicate
+deduplication
+deepfake
+denormalize
+deserialize
+detokenize
+dimensionality
+dropdown
+embeddings
+enum
+explainability
+failover
+favicon
+foreach
+frontend
+frontmatter
+fullstack
+geolocation
+hardcode
+hardcoded
+hashmap
+heatmap
+heteroscedasticity
+homoscedasticity
+hostname
+hotfix
+hotkey
+hyperlink
+hyperparameter
+hypervisor
+idempotency
+idempotent
+initialize
+initializer
+instantiate
+interpretability
+interquartile
+iterable
+iterator
+keystroke
+kubernetes
+kurtosis
+lakehouse
+lint
+linter
+localhost
+logit
+logits
+lossy
+microservice
+minify
+monorepo
+multicollinearity
+mutex
+nonparametric
+nullable
+numerator
+observability
+onboarding
+overfit
+overfitting
+passkey
+passphrase
+pathname
+perceptron
+permalink
+perplexity
+plaintext
+polyfill
+preprocess
+preprocessor
+pretrained
+pretraining
+pseudocode
+pseudonymize
+quantile
+quartile
+readme
+rebase
+refactor
+refactoring
+regex
+reranker
+runbook
+sandboxing
+scatterplot
+scrollbar
+semver
+serialization
+serialize
+serializer
+serverless
+sharding
+sitemap
+skewness
+softmax
+sparkline
+spellcheck
+stateful
+stderr
+stdin
+stdout
+stylesheet
+subdirectory
+subdomain
+submodule
+subnet
+subprocess
+substring
+summarization
+symlink
+sysadmin
+tokenization
+tokenizer
+tooltip
+traceback
+tuple
+typecheck
+underfitting
+univariate
+upsert
+validator
+viewport
+webhook
+websocket
+whitespace
+wireframe
+worktree

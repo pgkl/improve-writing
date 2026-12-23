@@ -1,0 +1,720 @@
+# General terms for reader_load.py. The script always applies this file.
+# Put a term here only when most adult readers know it. Put a specialist term
+# in a subject file in keep-terms/, or in the keep-terms file of a project.
+#
+# Write one term per line. Matching ignores case and hyphens, and it matches
+# whole words only.
+#
+# A single word: the script does not flag it as a rare word or a noun-as-verb.
+# A phrase: the script counts it as one noun. It does not flag "credit card
+# payment", but it still flags "credit card payment review process".
+# A hyphenated compound: the script does not flag it as a coinage.
+#
+# This is a starter set. Add and delete terms to fit your readers.
+
+account balance
+account manager
+action item
+ad campaign
+ad spend
+advertising campaign
+age group
+age limit
+air conditioning
+air conditioning unit
+air fryer
+air pollution
+air quality
+air quality index
+air traffic control
+air traffic controller
+airport security
+airport terminal
+alarm clock
+album cover
+annual leave
+apartment building
+arms control
+art gallery
+art history
+asset management
+baby food
+baking powder
+baking sheet
+baking soda
+balance sheet
+bank account
+bank account number
+bank statement
+bank transfer
+bankruptcy court
+bar chart
+basketball court
+basketball player
+bathroom floor
+battery life
+bed frame
+bicycle lane
+bike lane
+birth certificate
+birth weight
+blog post
+blood donor
+blood pressure
+blood pressure monitor
+blood sugar
+blood test
+blood test result
+blood type
+board game
+board meeting
+board member
+boarding pass
+body temperature
+body weight
+bond market
+bonus track
+book club
+book review
+border control
+box office
+brain injury
+brand awareness
+brand identity
+brand name
+brand voice
+breast cancer
+budget deficit
+budget line
+building permit
+building regulations
+bus route
+bus station
+bus stop
+bus ticket
+business analyst
+business case
+business continuity plan
+business model
+business plan
+business process
+call center
+call centre
+camera angle
+cancer patient
+cancer treatment
+capital expenditure
+capital gains tax
+capital market
+car door
+car insurance
+car insurance policy
+car park
+car park attendant
+car rental
+car rental company
+car seat
+carbon capture
+carbon dioxide
+carbon dioxide emissions
+carbon emissions
+carbon footprint
+card game
+care home
+case study
+cash flow
+cash flow forecast
+cash flow statement
+central bank
+change management
+change request
+charging station
+chess player
+chicken stock
+child care
+child care provider
+child custody
+child protection
+child support
+circuit board
+circuit breaker
+citizenship application
+class action lawsuit
+class size
+click rate
+climate change
+climate change policy
+climate model
+climate policy
+coffee machine
+coffee shop
+coffee table
+college degree
+company policy
+compliance officer
+computer science
+computer science degree
+concert hall
+concert ticket
+conference call
+conference paper
+consumer price index
+contact centre
+content calendar
+content creator
+content marketing
+content strategy
+contract law
+convenience store
+conversion rate
+conversion rate optimization
+conveyor belt
+corporation tax
+cost base
+cost center
+cost centre
+cost estimate
+council tax
+council tax band
+course material
+court case
+court date
+court hearing
+court order
+cover art
+credit card
+credit card debt
+credit card number
+credit card payment
+credit limit
+credit rating
+credit risk
+credit score
+crime rate
+crime scene
+crude oil
+customer acquisition cost
+customer base
+customer experience
+customer journey map
+customer lifetime value
+customer relationship management
+customer satisfaction
+customer satisfaction score
+customer satisfaction survey
+customer service
+customer service team
+customer success
+customer support
+customer support team
+dance floor
+data breach
+data center
+data centre
+data protection
+data protection act
+data protection law
+data protection officer
+data retention
+data retention policy
+day care
+day care center
+death penalty
+debit card
+decision log
+delivery date
+delivery manager
+dining room
+dining room table
+distance learning
+district attorney
+dna sequence
+door handle
+drinking water
+driving licence
+drum kit
+drum machine
+earnings report
+education system
+election campaign
+election result
+email address
+email campaign
+email list
+email marketing
+email marketing campaign
+email newsletter
+emergency department
+emergency room
+employment contract
+employment law
+energy consumption
+energy efficiency
+energy policy
+energy source
+entrance exam
+estate agent
+event planner
+exam board
+exam result
+exchange rate
+exchange rate risk
+exhaust gas
+expense report
+eye test
+family doctor
+file name
+film director
+film festival
+film industry
+film score
+fire alarm
+fire brigade
+fire department
+fire engine
+fire extinguisher
+fire station
+flight attendant
+flow rate
+flu vaccine
+focus group
+food bank
+food poisoning
+food processor
+food safety
+football club
+football match
+football player
+football team
+foreign policy
+fossil fuel
+fuel cell
+fuel consumption
+fuel pump
+gap analysis
+garden centre
+garden shed
+gas bill
+gas station
+government agency
+government department
+grade point average
+grant application
+graphics card
+greenhouse gas
+greenhouse gas emissions
+grocery store
+growth rate
+guitar solo
+gun control
+head office
+head teacher
+health care
+health care provider
+health care system
+health care worker
+health center
+health centre
+health insurance
+health insurance company
+heart attack
+heart disease
+heart rate
+heart rate monitor
+heat pump
+heat transfer
+hedge fund
+hedge fund manager
+help desk
+holiday home
+home insurance
+home insurance policy
+home page
+hospital bed
+hospital stay
+hotel room
+house number
+house price
+house price index
+housing policy
+human resources
+ice cream
+ice cream shop
+ice cream van
+ice sheet
+immigration law
+immune system
+income statement
+income tax
+income tax return
+inflation rate
+insurance claim
+insurance company
+insurance policy
+intellectual property
+interest payment
+interest rate
+interest rate cut
+interest rate rise
+investment bank
+investment fund
+job description
+job interview
+job title
+kitchen sink
+kitchen table
+knowledge management
+knowledge transfer
+labor market
+labour market
+language learner
+language learning
+laser beam
+launch date
+laundry room
+law enforcement
+law enforcement agency
+law enforcement officer
+law firm
+lead generation
+lead time
+learning difficulty
+learning objective
+learning outcome
+lemon juice
+lesson plan
+licence agreement
+license agreement
+life expectancy
+light bulb
+light switch
+line chart
+line manager
+literature review
+living room
+living room floor
+login page
+loyalty card
+loyalty program
+lunch break
+lung cancer
+management consultant
+marathon runner
+market capitalization
+market price
+market research
+market research report
+market segment
+market share
+marketing campaign
+marketing plan
+marketing strategy
+media coverage
+media outlet
+meeting agenda
+meeting notes
+melting point
+minimum wage
+mission statement
+mobile phone
+money laundering
+money market
+mortgage payment
+mortgage rate
+music festival
+music industry
+music video
+national park
+news feed
+news outlet
+newspaper article
+noise level
+ocean current
+office manager
+office space
+olive oil
+olive oil bottle
+onboarding process
+opening ceremony
+operating cost
+operating system
+pain relief
+parking lot
+parking space
+parking ticket
+passport control
+password manager
+password reset
+patent application
+patent law
+patient care
+payment method
+payment terms
+peer review
+pension fund
+pension plan
+pension scheme
+performance indicator
+performance review
+phone call
+phone charger
+phone number
+pie chart
+planning permission
+police force
+police officer
+police station
+policy maker
+post office
+power grid
+power line
+power outage
+power plant
+power station
+power supply
+press conference
+press release
+pressure gauge
+price point
+price range
+price tag
+privacy policy
+product launch
+product line
+product manager
+product owner
+product page
+product range
+profit margin
+project charter
+project management
+project management office
+project manager
+project plan
+project sponsor
+property law
+property rights
+property tax
+public policy
+public transport
+purchase order
+purchase order number
+quality assurance
+quality control
+radio wave
+reading age
+reading comprehension
+reading level
+reading list
+real estate
+record label
+remote control
+research assistant
+research grant
+research method
+research paper
+research project
+research question
+research team
+response rate
+revenue growth
+revenue stream
+risk assessment
+risk management
+risk register
+room temperature
+rush hour traffic
+safety regulations
+safety valve
+salary range
+sales call
+sales force
+sales funnel
+sales manager
+sales pipeline
+sales pitch
+sales representative
+sales target
+sales tax
+sales team
+savings account
+savings rate
+school board
+school bus
+school day
+school district
+school leaver
+school meal
+school year
+science teacher
+sea level
+sea level rise
+sea surface temperature
+search bar
+search engine
+search result
+season ticket
+seat belt
+service desk
+share price
+shift pattern
+shopping basket
+shopping cart
+shopping centre
+shopping list
+shopping mall
+sick leave
+side effect
+skin cancer
+smoke alarm
+smoke detector
+social science
+software update
+solar cell
+solar energy
+solar panel
+solar system
+sound effect
+sound wave
+space station
+speed limit
+sports centre
+stakeholder map
+state law
+status page
+status report
+status update
+steel plate
+stock exchange
+stock market
+stock market crash
+stock option
+stock price
+student body
+student loan
+student loan debt
+student teacher
+study group
+subject line
+summer school
+supply chain
+supply chain management
+supply chain manager
+supreme court
+surface area
+surface temperature
+survey data
+swimming pool
+target audience
+target market
+task force
+task list
+tax credit
+tax rate
+tax return
+tax year
+taxi driver
+teacher training
+teacher training course
+teaching assistant
+team lead
+team leader
+team meeting
+team member
+television show
+temperature range
+temperature sensor
+tennis court
+tennis player
+test tube
+theme song
+time zone
+tomato sauce
+trade agreement
+trade deficit
+trade show
+trade union
+trade union member
+trade war
+traffic law
+train station
+train ticket
+training course
+training program
+transaction fee
+travel agent
+travel ban
+travel insurance
+travel insurance policy
+truck driver
+tv show
+unemployment rate
+university degree
+university student
+value proposition
+venture capital
+venture capital firm
+venture capital fund
+vice president
+video game
+video game console
+video game industry
+voice actor
+voter turnout
+waiting list
+waiting room
+washing machine
+washing machine door
+waste management
+waste water
+water bottle
+water heater
+water level
+water pressure
+water supply
+water treatment
+water treatment plant
+weather forecast
+web browser
+web page
+website traffic
+weight gain
+weight loss
+wind farm
+wind power
+wind speed
+wind turbine
+window frame
+wine glass
+witness statement
+word count
+work breakdown structure
+work order
+work permit
+work stream
+world record
+world record holder
+carpooling
+carryon
+chatbot
+copywriting
+courgette
+coworking
+flatpack
+houseplant
+kombucha
+legroom
+microplastics
+overbooked
+payslip
+paywall
+plasterboard
+podcaster
+policymaker
+preheated
+preschooler
+sautéed
+streetlight
+tealight
+timesheet
+whistleblowing

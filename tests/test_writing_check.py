@@ -78,7 +78,7 @@ class WritingCheck(unittest.TestCase):
 
     def test_skipped_files(self):
         self.commit({p: WORSE for p in ("node_modules/a.md", "x/vendor/a.md", "dist/a.md", "build/a.md", "a.py",
-                                        "CHANGELOG.md", "LICENSE.txt")} | {"big.md": "word " * 220_000})
+                                        "CHANGELOG.md", "LICENSE.txt", "requirements-dev.txt")} | {"big.md": "word " * 220_000})
         self.assertIn("No prose file was added or changed.", self.check()[1])
 
     def test_deleted_and_moved_files_are_skipped(self):

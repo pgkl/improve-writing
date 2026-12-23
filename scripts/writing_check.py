@@ -124,6 +124,8 @@ def wanted(path, globs):
         return False
     if lower in LOCK_FILES or lower.endswith((".lock", "-lock.json", "-lock.yaml")):
         return False
+    if lower.startswith("requirements") and lower.endswith(".txt"):  # Python packages, not prose
+        return False
     if lower.startswith(("changelog", "license")):
         return False
     return lower.endswith(PROSE) or any(g.fullmatch(path) for g in globs)

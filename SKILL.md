@@ -14,6 +14,38 @@ LLM text often compresses the grammar instead of the content. It drops small wor
 - If the user gives a file path, check that file.
 - If the user gives no file path, check your last reply in this conversation.
 
+## Modes
+
+| Mode | What you do | What it needs |
+|---|---|---|
+| Full | The rewrite, the scripts and your own checks | The Python environment in `.venv` |
+| Light | The rewrite and your own checks. You do not run a script. | Nothing to install |
+
+Choose the mode in this order:
+
+1. If the user asks for a mode, use it. "Quick", "no scripts" and "do not install anything" mean Light.
+2. If `.venv` exists and the scoring script runs without an error, use Full.
+3. If not, use Light. In the report, give the setup command for Full and the error, if there was one.
+
+Do not run the setup command unless the user asks for it or approves it. It downloads up to 1.5 GB.
+
+For Full, follow "Commands" and "Procedure". For Light, follow "Light mode". The other sections apply to both modes, except where they name a script.
+
+## Light mode
+
+1. If the input is a file, copy it to `~/.improve-writing/NAME-original.md`. Create that folder if it does not exist.
+2. Read the whole document. Decide who the reader is and which STE mode fits that reader (see "Style rules"). Find the vague terms, and choose one name for each idea.
+3. Read `references/fixes.md`, `skills/unslop/SKILL.md` and `skills/asd-ste100/SKILL.md`. If the STE mode is "none", you do not need the last file.
+4. Rewrite every paragraph for plain meaning. Find the features in `references/fixes.md` yourself, and use the fix for each one. Do not change a term from a keep-terms file that applies (see "Keep terms").
+5. Check the rewrite. This is one round:
+   - Do the claim check (Pass 2 in `skills/rewrite-fidelity/SKILL.md`) against the original.
+   - Find each unslop pattern that is still in the rewrite.
+   - If a person reads the text, do the naturalness read (see "Naturalness read").
+6. Fix each place that fails, and do step 5 again. Stop after round 3.
+7. If a claim is still lost or changed after round 3, and it is not under "Cut on purpose", keep the original.
+8. If the input was a file, write the kept text to that file. If the input was your last reply, give the kept text in your reply.
+9. Report in the light format (see "Report format"). Do not give a score, because no script measured the text.
+
 ## Commands
 
 `SKILL_DIR` is the folder that contains this file. Replace `/path/to/improve-writing` with the full path of that folder. Some paths in this file start with `skills/`, `references/`, `scripts/` or `keep-terms/`. All of these paths are relative to that folder.
@@ -28,7 +60,7 @@ python3 "$SKILL_DIR/skills/rewrite-fidelity/scripts/fidelity.py" ORIGINAL REWRIT
 python3 "$SKILL_DIR/skills/asd-ste100/scripts/ste-lint.py" REWRITE
 ```
 
-If `.venv` does not exist, run `bash "$SKILL_DIR/scripts/setup.sh" --trf`.
+The setup command is `bash "$SKILL_DIR/scripts/setup.sh" --trf`.
 
 Put all working files in `~/.improve-writing/`. Create that folder if it does not exist.
 
@@ -73,7 +105,7 @@ Add `--keep FILE` to the score command and to the compare command for each subje
 
 ## Style rules
 
-Before step 4, read these two files:
+Before you rewrite the text, read these two files:
 
 - `skills/unslop/SKILL.md`: patterns of AI writing. Apply them to every text.
 - `skills/asd-ste100/SKILL.md`: Simplified Technical English (STE). Apply it in the mode for the reader of the text.
@@ -98,13 +130,15 @@ This read comes from step 7 of the editing procedure in `skills/orwell-writing/S
 
 1. Read the whole rewrite again, as its reader.
 2. Find each place where an edit made the text stiff, choppy, vague or repetitive. Examples are a row of very short sentences, or the same subject at the start of each sentence.
-3. Change that place in step 7. The new text must pass every check in step 6. In STE-flavored mode, a sentence that you join has 25 words at most.
+3. Fix that place. The new text must pass every check of the mode. In STE-flavored mode, a sentence that you join has 25 words at most.
 
 ## Candidates
 
 The script marks four features as candidates: thing-as-person, noun-as-verb, rare-word and coinage. For each candidate, fix it or keep it. Keep it only when the reader of this text uses the term in the same way. Propose new keep terms in the report. For each one, name the type of file for it: general, subject or project. Add a term only after the user approves it. Delete a term only when the user asks.
 
 ## Report format
+
+For Full:
 
 ```
 score: TOTAL_BEFORE -> TOTAL_AFTER findings (WORDS_BEFORE -> WORDS_AFTER words), ROUNDS rounds
@@ -120,9 +154,23 @@ Keep-terms files: general, <subject and project files>
 Proposed keep terms: <term> (<file>) | none
 ```
 
+For Light:
+
+```
+mode: Light. No script ran. These are the agent's own checks. ROUNDS rounds
+Claim check: N claims, M missing
+STE mode: Strict | STE-flavored | none (<reason>)
+unslop: N instances in the original, M left (<rule numbers of the instances left>)
+naturalness: N places changed | not run (Strict mode)
+Kept on purpose: <feature or rule> "<span>": <reason>    (one line each, or "none")
+Cut on purpose: "<sentence or phrase>": unslop rule N    (one line each, or "none")
+Setup for Full: <setup command> <error>    (only when Full is not available)
+```
+
 ## Limits
 
 - The score is a proxy. A lower score does not prove that people read the text faster. The user's blind read is the real test.
 - The script does not find a rare pair of common words ("patience budget"), a vague word or a dropped article. Step 2 must find these.
-- No script checks the unslop patterns or the naturalness of the text. The unslop scan and the naturalness read in step 6 are your own judgment.
+- No script checks the unslop patterns or the naturalness of the text. The unslop scan and the naturalness read are your own judgment.
+- In Light mode, no script checks your work. You can miss a feature or a change in meaning that a script finds.
 - The default model is `en_core_web_trf` when it is installed. It uses about 2.6 GB of RAM for a few seconds. Set `READER_LOAD_MODEL=en_core_web_sm` to use 0.4 GB, with more parse errors.

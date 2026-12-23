@@ -12,7 +12,8 @@ uv pip install --python .venv/bin/python spacy wordfreq
 uv pip install --python .venv/bin/python "$(.venv/bin/python -m spacy info en_core_web_sm --url)"
 
 if [[ "${1:-}" == "--trf" ]]; then
-  uv pip install --python .venv/bin/python spacy-transformers
+  # torch 2.16 removed torch.jit.script, which curated-transformers 0.1.1 needs.
+  uv pip install --python .venv/bin/python spacy-transformers "torch<2.16"
   uv pip install --python .venv/bin/python "$(.venv/bin/python -m spacy info en_core_web_trf --url)"
 fi
 

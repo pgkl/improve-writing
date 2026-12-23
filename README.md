@@ -1,6 +1,6 @@
 # Improve writing
 
-A skill that makes AI writing easier to read. It scores a text, rewrites it and checks the rewrite, for up to 3 rounds. It works with any AI agent that can read files and run shell commands.
+A skill that makes AI writing easier to read. It rewrites a text and checks the rewrite, for up to 3 rounds. It works with any AI agent that can read files and run shell commands.
 
 `SKILL.md` is the main skill. It uses four sub-skills in `skills/`:
 
@@ -11,7 +11,18 @@ A skill that makes AI writing easier to read. It scores a text, rewrites it and 
 | `asd-ste100` | Rewrites text in Simplified Technical English. |
 | `rewrite-fidelity` | Checks that a rewrite kept the meaning of the original. |
 
-## Set up
+## Modes
+
+| Mode | What it does | Set up |
+|---|---|---|
+| Light | The agent rewrites the text and checks it with the sub-skills. It runs no scripts. | None |
+| Full | The agent does the same work, and three scripts score the text, lint it and check the meaning. | Python and a language model |
+
+The agent uses Full when you completed the setup, and Light when you did not. You can also ask for a mode. Light is quicker to start. Full gives you a score and checks that do not depend on the agent.
+
+## Set up Full mode
+
+You do not need this step for Light mode.
 
 Install [uv](https://docs.astral.sh/uv/). Then run this command in this folder:
 
@@ -28,6 +39,10 @@ If a download fails, run the command again.
 If your agent loads skills from a folder, put this whole folder there. If it does not, tell the agent to read `SKILL.md` and follow it. Then ask:
 
 > Use improve-writing on path/to/file.md
+
+For Light mode, ask:
+
+> Use improve-writing in light mode on path/to/file.md
 
 If you do not give a path, the agent checks its last reply. To use only one sub-skill, tell the agent to read the `SKILL.md` file of that sub-skill.
 

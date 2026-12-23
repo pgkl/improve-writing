@@ -13,5 +13,6 @@ This folder is a writing skill. It has one main skill and four sub-skills.
 If you change this folder:
 
 - Run `.venv/bin/python scripts/reader_load.py --selftest` after a change to `scripts/`, `tests/` or a keep-terms file. If `.venv` does not exist, run `bash scripts/setup.sh --trf` first.
+- When you change a package version, change `docker/requirements.txt` too. The image build runs the tests against those versions.
 - Add or delete a keep term only when the user approves it.
 - Keep each `LICENSE` file and the credits in `README.md`.

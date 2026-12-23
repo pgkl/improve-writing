@@ -80,6 +80,34 @@ A match does not mean that the phrase is wrong. The agent keeps a phrase when it
 
 AI wording changes with each new model, so the list needs regular updates.
 
+## Check pull requests
+
+The container image `ghcr.io/pgkl/improve-writing` holds the skill, Python, both language models and the command `writing-check`. The command scores the prose files that a pull request adds or changes. To use it, add this workflow to your project:
+
+```yaml
+name: writing
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  writing:
+    runs-on: ubuntu-latest
+    container: ghcr.io/pgkl/improve-writing:latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          writing-check --base ${{ github.event.pull_request.base.sha }} --out "$GITHUB_STEP_SUMMARY"
+```
+
+The check is advice. It gives a warning for each file that has more findings of any type than before, but it does not fail the job. A longer text often has more findings, so a warning does not prove that the text is worse. The job fails only when the check itself fails.
+
+The command reads `*.md`, `*.mdx` and `*.txt` files. To check other files, list them in `.improve-writing/files` in your project, with one glob on each line. The command also uses the keep terms of your project. It does not read text inside code, such as a button label.
+
+The image has a tag for each published commit, and `latest` is the newest one. It is built for `linux/amd64` only.
+
 ## Sources and credits
 
 Other people wrote the four sub-skills. They come from public repositories, under the MIT license. Each folder has the `LICENSE` file of its author.

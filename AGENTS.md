@@ -2,7 +2,7 @@
 
 This folder is a writing skill. It has one main skill and four sub-skills.
 
-- To improve a text, read `SKILL.md` and follow it. It tells you when to use each sub-skill. Full mode is the default. If it fails, stop and report the error. Use Light mode only when the caller explicitly asks for it.
+- To improve a text, read `SKILL.md` and follow it. It tells you when to use each sub-skill. Full mode is the default. If Full mode fails, stop and report the error. Use Light mode only when the caller explicitly asks for it.
 - To use one sub-skill, read its file:
   - `skills/unslop/SKILL.md`: cut AI patterns.
   - `skills/orwell-writing/SKILL.md`: improve word choice, cuts, voice and detail.

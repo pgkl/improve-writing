@@ -1,0 +1,205 @@
+# Phrases that are common in AI text. Last review: December 2026.
+#
+# A match is a question, not a verdict. Many of these phrases are also normal
+# English. Keep a phrase when it is the exact and literal term. See "AI phrases"
+# in SKILL.md.
+#
+# Format: one phrase per line. "a/b" matches either word. "word*" matches any
+# ending. "..." matches up to six words. A "##" line starts a type.
+# Other "#" lines are comments. A phrase under "No source" is our own addition.
+#
+# Sources: see "Sources and credits" in README.md. AI wording changes with each
+# new model, so review this list from time to time.
+
+## AI vocabulary
+additionally
+bolstered
+boasts a/an
+crucial*
+delve*
+enduring
+enhanc*
+foster*
+garner*
+groundbreaking
+interplay
+intricate/intricacies/intricately
+landscape
+leverag*
+meticulous*
+multifaceted
+nestled
+pivotal
+profound*
+robust*
+showcas*
+tapestry
+testament
+underscor*
+vibrant
+
+## Inflated importance
+a testament to
+a reminder that
+adds another layer
+align/aligns with
+deeply rooted
+evolving landscape
+fundamentally reshape*
+here's why that matters
+indelible mark
+key turning point
+marks a pivotal moment
+marks/represents a shift
+matters because
+plays/play/played a/an ... role
+represents a significant shift
+serves/stands as a/an
+setting/sets the stage for
+underscores/highlights the importance of
+# No source:
+a watershed moment
+cannot be overstated
+
+## Contrast frame
+isn't/aren't just/only/merely/simply
+is/are/it's not just/only/merely/simply
+not because ... but because
+the answer/question isn't
+stops being
+rather than simply/merely
+less like ... more like
+a feature, not a bug
+# No source:
+this isn't about
+less about ... more about
+
+## Drama about plain things
+quietly
+creeps in
+does not survive contact with
+is doing a lot of work
+carries real weight
+earns its keep
+let that sink in
+lives or dies
+the consequences are real
+the stakes are high
+the scary/worst part
+# No source:
+must survive
+silent/silently killer/fail/fails/failure/failures/break/breaks
+does/doing/do the heavy lifting
+earns its place
+comes back to bite
+gets/get/is/are confused
+refuses/refuse to
+a dial worth
+at the heart of
+
+## Engineering metaphor
+belt and suspenders
+blast radius
+boiling the ocean
+first-class citizen
+footgun*
+happy path
+load-bearing
+smoking gun
+yak shaving
+# No source:
+escape hatch
+guardrail*
+north star
+sharp edges
+source of truth
+surface area
+under the hood
+
+## Fake candour and signposts
+at its core
+at the end of the day
+here's the thing/kicker/problem
+here's where it gets interesting
+honest take/caveat
+i'll be honest
+i'm going to be honest
+it turns out
+it's/is worth noting
+it's/is important to note
+let me be clear
+let's break this down
+let's dive in
+let's unpack this
+make no mistake
+plot twist
+the hard/uncomfortable/simple truth
+the reality is
+the truth is
+# No source:
+let's be honest
+if i'm being honest
+
+## Chatbot reply
+great question
+happy to help
+i hope this helps
+i'd be happy to
+is there anything else
+let me know if
+let me walk you through
+please don't hesitate
+would you like me to
+you're absolutely right
+# No source:
+as an ai language model
+feel free to
+i apologize for the confusion
+
+## Vague source
+experts/critics/observers/many argue/believe/agree/say/suggest
+some critics argue
+industry reports
+it is believed that
+observers have cited
+research/studies suggests/suggest/show/shows
+# No source:
+widely regarded as
+
+## Empty conclusion
+all in all
+as we move forward
+despite these challenges
+in conclusion
+taken together
+the implications are significant
+the key takeaway
+to sum up
+# No source:
+future ... looks bright
+only time will tell
+
+## Marketing filler
+best-in-class
+commitment to
+cutting-edge
+deep dive
+designed to enhance
+diverse array
+ever-evolving
+game-changer
+holistic approach
+imagine a world where
+in today's ... world
+industry-leading
+move the needle
+poised to transform
+rapidly evolving
+secret sauce
+seamless/seamlessly
+state-of-the-art
+unlock/unlocks/unlocking ... value/potential/power
+valuable insights
+# No source:
+look no further
+take ... to the next level

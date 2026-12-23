@@ -41,11 +41,11 @@ For Full, follow "Commands" and "Procedure". For Light, follow "Light mode". The
 
 1. If the input is a file, copy it to `~/.improve-writing/NAME-original.md`. Create that folder if it does not exist.
 2. Read the whole document. Decide who the reader is and which STE mode fits that reader (see "Style rules"). Find the vague terms, and choose one name for each idea.
-3. Read `references/fixes.md`, `skills/unslop/SKILL.md` and `skills/asd-ste100/SKILL.md`. If the STE mode is "none", you do not need the last file.
-4. Rewrite every paragraph for plain meaning. Find the features in `references/fixes.md` yourself, and use the fix for each one. Do not change a term from a keep-terms file that applies (see "Keep terms").
+3. Read `references/fixes.md`, `references/ai-phrases.txt`, `skills/unslop/SKILL.md` and `skills/asd-ste100/SKILL.md`. If the STE mode is "none", you do not need the last file.
+4. Read every paragraph, heading and table cell. Rewrite each one that is not plain. Find the features in `references/fixes.md` and the AI phrases yourself, and use the fix for each one. If a sentence is already clear, do not change it. Do not change a term from a keep-terms file that applies (see "Keep terms").
 5. Check the rewrite. This is one round:
    - Do the claim check (Pass 2 in `skills/rewrite-fidelity/SKILL.md`) against the original.
-   - Find each unslop pattern that is still in the rewrite.
+   - Find each unslop pattern and AI phrase that is still in the rewrite.
    - If a person reads the text, do the naturalness read (see "Naturalness read").
 6. Fix each place that fails, and do step 5 again. Stop after round 3.
 7. If a claim is still lost or changed after round 3, and it is not under "Cut on purpose", keep the original.
@@ -70,6 +70,22 @@ The setup command is `bash "$SKILL_DIR/scripts/setup.sh" --trf`.
 
 Put all working files in `~/.improve-writing/`. Create that folder if it does not exist.
 
+## AI phrases
+
+`references/ai-phrases.txt` lists phrases that are common in AI text, sorted by type. In Full mode, the scoring script marks them as `ai-phrase`. In Light mode, read the file and find them yourself.
+
+A match is a question, not a verdict. For each match, ask what the phrase tells the reader:
+
+- If the phrase is the exact and literal term, keep it. For example, "landscape" is the exact term for a page layout.
+- If a plainer phrase says the same thing, use the plainer phrase.
+- If the phrase adds no fact, delete it. Write the deletion under "Cut on purpose".
+
+The list is not complete, and AI wording changes with each new model. Also look for phrases that are not in the list but are of the same type. Check headings, table cells and captions too. One type to look for is drama about plain things. Examples are a fact that "must survive", a bug that "hides" and a script that "cannot see".
+
+If you are not sure about a phrase, and you have a web search tool, search for that phrase together with "AI writing". Search only for the phrase. Never put the user's text, names or data in a search. If you have no search tool, use your own judgment.
+
+Propose each new phrase in the report. Add it to the list only after the user approves it.
+
 ## Keep terms
 
 A keep term is a term that the reader knows. The script does not flag it. There are three kinds of file:
@@ -87,22 +103,24 @@ Add `--keep FILE` to the score command and to the compare command for each subje
 1. Copy the text to `~/.improve-writing/NAME-original.md`.
 2. Read the whole document. In `NAME-notes.md`, write the reader, the STE mode for that reader (see "Style rules") and the keep-terms files that apply (see "Keep terms"). Also write the vague terms, one name for each idea, and the terms that the reader knows.
 3. Score the original with those keep-terms files.
-4. Rewrite every paragraph for plain meaning. Use the whole document as context. Do not change only the flagged sentences. For each finding, use the fix in `references/fixes.md`. Apply the unslop patterns and the STE rules for the mode.
+4. Read every paragraph, heading and table cell. Rewrite each one that is not plain, and use the whole document as context. Do not look only at the flagged sentences. If a sentence is already clear, do not change it. For each finding, use the fix in `references/fixes.md`. Apply the unslop patterns and the STE rules for the mode.
 5. Save the rewrite as `NAME-rewrite.md`.
-6. Run the compare command, the fidelity script, the claim check (Pass 2 in `skills/rewrite-fidelity/SKILL.md`) and ste-lint. Run ste-lint only when the mode is Strict or STE-flavored. Then read the rewrite again and find each unslop pattern that is still in it. If a person reads the text, also do the naturalness read (see "Naturalness read"). Each run of step 6 is one round.
+6. Run the compare command, the fidelity script, the claim check (Pass 2 in `skills/rewrite-fidelity/SKILL.md`) and ste-lint. Run ste-lint only when the mode is Strict or STE-flavored. Then read the rewrite again and find each unslop pattern and AI phrase that is still in it. If a person reads the text, also do the naturalness read (see "Naturalness read"). Each run of step 6 is one round.
 7. Fix each place that fails, and go to step 6. Stop after round 3. A place fails when:
    - the compare command prints WORSE
-   - the fidelity script prints FAIL
+   - the fidelity script prints FAIL, unless the only cause is text under "Cut on purpose". If so, write the cause in the report. Do not change other sentences to make the script pass.
    - the claim check finds a lost or added claim that is not under "Cut on purpose"
    - ste-lint finds a hard violation
    - an unslop pattern is still in the rewrite and is not under "Kept on purpose"
    - the naturalness read finds a stiff, choppy, vague or repetitive place
-8. Keep the rewrite that passes fidelity and has the lowest total. A rewrite passes fidelity when the fidelity script does not print FAIL. If two rewrites have the same total, keep the later one. If no rewrite passes fidelity, keep the original.
+8. Keep the rewrite that passes fidelity and has the lowest total. A rewrite passes fidelity when the fidelity script does not print FAIL, or when text under "Cut on purpose" is the only cause. If two rewrites have the same total, keep the later one. If no rewrite passes fidelity, keep the original.
 9. If the input was a file, write the kept text to that file. If the input was your last reply, give the kept text in your reply.
 10. Report in the format below.
 
 ## Rules for the rewrite
 
+- Change a sentence only when the new text is plainer or clearer for the reader. A different word that means the same thing is not an improvement.
+- When the original can mean two things, keep both meanings open if you can. If you must choose one, write the place under "Please check".
 - Put a definition in its own sentence, or after the verb. Never put a definition between a subject and its verb.
 - Do not add a new thing-as-person. Check the verbs in each definition that you add.
 - Add only the words that the grammar needs. Do not add a claim, an example or a qualifier.
@@ -140,7 +158,7 @@ This read comes from step 7 of the editing procedure in `skills/orwell-writing/S
 
 ## Candidates
 
-The script marks four features as candidates: thing-as-person, noun-as-verb, rare-word and coinage. For each candidate, fix it or keep it. Keep it only when the reader of this text uses the term in the same way. Propose new keep terms in the report. For each one, name the type of file for it: general, subject or project. Add a term only after the user approves it. Delete a term only when the user asks.
+The script marks five features as candidates: thing-as-person, noun-as-verb, rare-word, coinage and ai-phrase. For each candidate, fix it or keep it. Keep it only when the reader of this text uses the term in the same way. Propose new keep terms in the report. For each one, name the type of file for it: general, subject or project. Add a term only after the user approves it. Delete a term only when the user asks.
 
 ## Report format
 
@@ -156,7 +174,9 @@ ste-lint: N hard violations | not run
 unslop: N instances in the original, M left (<rule numbers of the instances left>)
 naturalness: N places changed | not run (Strict mode)
 Kept on purpose: <feature or rule> "<span>": <reason>    (one line each, or "none")
-Cut on purpose: "<sentence or phrase>": unslop rule N    (one line each, or "none")
+Cut on purpose: "<sentence or phrase>": unslop rule N or ai-phrase    (one line each, or "none")
+Please check: "<original text>": <the meaning that you chose>    (one line each, or "none")
+Proposed AI phrases: <phrase> (<type>) | none
 Keep-terms files: general, <subject and project files>
 Proposed keep terms: <term> (<file>) | none
 ```
@@ -170,12 +190,16 @@ STE mode: Strict | STE-flavored | none (<reason>)
 unslop: N instances in the original, M left (<rule numbers of the instances left>)
 naturalness: N places changed | not run (Strict mode)
 Kept on purpose: <feature or rule> "<span>": <reason>    (one line each, or "none")
-Cut on purpose: "<sentence or phrase>": unslop rule N    (one line each, or "none")
+Cut on purpose: "<sentence or phrase>": unslop rule N or ai-phrase    (one line each, or "none")
+Please check: "<original text>": <the meaning that you chose>    (one line each, or "none")
+Proposed AI phrases: <phrase> (<type>) | none
 ```
 
 ## Limits
 
 - The score is a proxy. A lower score does not prove that people read the text faster. The user's blind read is the real test.
+- In headings and table cells, the script checks only thing-as-person, noun-as-verb and ai-phrase.
+- The script finds only the AI phrases in its list.
 - The script does not find a rare pair of common words ("patience budget"), a vague word or a dropped article. Step 2 must find these.
 - No script checks the unslop patterns or the naturalness of the text. The unslop scan and the naturalness read are your own judgment.
 - In Light mode, no script checks your work. You can miss a feature or a change in meaning that a script finds.

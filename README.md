@@ -1,13 +1,13 @@
 # Improve writing
 
-A skill that makes AI writing easier to read. It rewrites a text and checks the rewrite, for up to 3 rounds. It works with any AI agent that can read files and run shell commands.
+This skill makes AI writing easier to read. It rewrites a text and checks the rewrite, for up to 3 rounds. It works with any AI agent that can read files and run shell commands.
 
 `SKILL.md` is the main skill. It uses four sub-skills in `skills/`:
 
 | Sub-skill | What it does |
 |---|---|
-| `unslop` | Cuts AI patterns, such as AI vocabulary, filler and em dashes. |
-| `orwell-writing` | Guides word choice, cuts, voice and detail in plain English. |
+| `unslop` | Cuts patterns of AI writing, such as AI vocabulary, filler and em dashes. |
+| `orwell-writing` | Guides word choice, what to cut, voice and detail in plain English. |
 | `asd-ste100` | Rewrites text in Simplified Technical English. |
 | `rewrite-fidelity` | Checks that a rewrite kept the meaning of the original. |
 
@@ -32,7 +32,7 @@ Install [uv](https://docs.astral.sh/uv/). Then run this command in this folder:
 bash scripts/setup.sh --trf
 ```
 
-The command creates a Python environment in `.venv` and installs a small and a large language model. The large model adds about 1.5 GB to the download. If you do not want it, leave out `--trf`. The script then uses the small model, which makes more mistakes when it reads the grammar of a sentence. If you have both models, set `READER_LOAD_MODEL=en_core_web_sm` to use the small model.
+The command creates a Python environment in `.venv` and installs a small and a large language model. The large model adds about 1.5 GB to the download. If you do not want it, leave out `--trf`. The scoring script then uses the small model, which makes more mistakes when it reads the grammar of a sentence. If you have both models, set `READER_LOAD_MODEL=en_core_web_sm` to use the small model.
 
 If a download fails, run the command again.
 
@@ -64,13 +64,21 @@ These files are starter sets. Add and delete terms to fit your readers. For a ne
 
 After each run, the agent proposes new terms and names the file for each one. It adds a term only after you approve it.
 
-To run the script yourself with extra files, use `--keep` once for each file:
+To run the scoring script yourself with extra files of keep terms, use `--keep` once for each file:
 
 ```bash
 .venv/bin/python scripts/reader_load.py --keep keep-terms/software.txt FILE
 ```
 
 > **Disclaimer:** The author of `keep-terms/health.txt` has no health background, and no health professional reviewed this list of terms. It is here only as an example of how keep terms can be used for a specific subject.
+
+## AI phrases
+
+`references/ai-phrases.txt` lists 164 phrases that are common in AI text, such as "plays a pivotal role" and "here's the thing". The scoring script marks each match, also in headings and tables.
+
+A match does not mean that the phrase is wrong. The agent keeps a phrase when it is the exact term, and changes it when plainer words say the same thing. The agent also looks for similar phrases that are not in the list, and proposes them in its report. It adds a phrase only after you approve it.
+
+AI wording changes with each new model, so the list needs regular updates.
 
 ## Sources and credits
 
@@ -84,6 +92,19 @@ Other people wrote the four sub-skills. They come from public repositories, unde
 | `rewrite-fidelity` | [rewrite-fidelity-skill](https://github.com/meiluosi/rewrite-fidelity-skill) | fengyu | no upstream README or GitHub workflow |
 
 The scoring script is based on Clark, Martin and Mahowald (2026), "Why is AI-generated language so hard to understand?" ([arXiv 2610.29162](https://arxiv.org/abs/2610.29162)).
+
+The list of AI phrases uses these sources. The list marks the phrases that have no source.
+
+- Wikipedia, [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) (CC BY-SA 4.0)
+- [tropes.fyi](https://tropes.fyi/tropes-md) by ossama.is (CC BY 4.0)
+- [stop-slop](https://github.com/hardikpandya/stop-slop) by Hardik Pandya (MIT)
+- [The load-bearing vocabulary of Claude](https://louisabraham.github.io/load-bearing/) by Louis Abraham (MIT)
+- [AI Tells](https://graphite.io/research/ai-tells) by Druck, Paredes and Smith, Graphite
+- [Current AI Tells](https://ehprybylski.substack.com/p/current-ai-tells) by E. Prybylski
+- [Common AI words](https://www.grammarly.com/blog/ai/common-ai-words/) by Grammarly
+- [Avoid AI slop](https://momenticmarketing.com/blog/avoid-ai-slop.md) by Tyler Einberger, Momentic
+- [Words overused by AI](https://www.contentbeta.com/blog/list-of-words-overused-by-ai/) by Rishabh Pugalia, ContentBeta
+- Articles about Claude's wording by [Johanna Larsson](https://jola.dev/posts/how-to-stop-claude-from-saying-load-bearing), [Werner Robitza](https://slhck.info/software/2026/06/22/claudish.html), [mcp.directory](https://mcp.directory/blog/stop-claude-inventing-jargon-2026) and [crystl](https://crystl.dev/blog/footgun-and-other-things-claude-says)
 
 ## License
 

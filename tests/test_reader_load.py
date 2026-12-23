@@ -85,6 +85,41 @@ class KeepFiles(unittest.TestCase):
         self.assertEqual(counts(text, keep=general | software)["rare-word"], 0)
 
 
+class AiPhrase(unittest.TestCase):
+    def spans(self, text, keep=()):
+        report = reader_load.analyze(text, keep=set(keep))
+        return [f["span"].lower() for f in report["findings"] if f["feature"] == "ai-phrase"]
+
+    def test_plain_phrase(self):
+        self.assertEqual(self.spans("I hope this helps."), ["i hope this helps"])
+
+    def test_alternatives_endings_and_gap(self):
+        self.assertEqual(self.spans("It plays a truly central role here."), ["plays a truly central role"])
+        self.assertEqual(self.spans("The report delves into costs."), ["delves"])
+
+    def test_curly_apostrophe(self):
+        self.assertEqual(self.spans("It isn\u2019t just a tool."), ["isn\u2019t just"])
+
+    def test_whole_words_only(self):
+        self.assertEqual(self.spans("The landscapers left."), [])
+
+    def test_longer_phrase_hides_the_shorter_one(self):
+        self.assertEqual(self.spans("It is a testament to the work."), ["a testament to"])
+
+    def test_keep_term_is_not_flagged(self):
+        self.assertEqual(self.spans("Set the page to landscape."), ["landscape"])
+        self.assertEqual(self.spans("Set the page to landscape.", keep=["landscape"]), [])
+
+    def test_fact_that_must_survive(self):
+        self.assertEqual(self.spans("These facts must survive the rewrite."), ["must survive"])
+
+    def test_every_line_has_a_type_and_is_unique(self):
+        phrases = reader_load.load_phrases()
+        self.assertTrue(all(kind for kind, _, _ in phrases))
+        names = [name for _, name, _ in phrases]
+        self.assertEqual(len(names), len(set(names)))
+
+
 class ThingAsPerson(unittest.TestCase):
     def test_code_subject_swallows(self):
         self.assertEqual(counts("`is_file()` swallows that and returns False.")["thing-as-person"], 1)
@@ -172,8 +207,17 @@ class Markdown(unittest.TestCase):
         text = "Plain text here.\n\n```\nThe test suite runtime regression fix landed.\n```\n"
         self.assertEqual(sum(counts(text).values()), 0)
 
-    def test_headings_are_ignored(self):
+    def test_headings_are_checked_for_wording_only(self):
         self.assertEqual(sum(counts("# Test suite runtime regression fix\n\nThe build passed.\n").values()), 0)
+        self.assertEqual(counts("## Words that the script cannot see\n")["thing-as-person"], 1)
+
+    def test_table_cells_are_checked_for_wording_only(self):
+        text = "| Step | Result |\n|---|---|\n| 1 | The config wants a string. |\n| 2 | test suite runtime fix |\n"
+        c = counts(text)
+        self.assertEqual(c["thing-as-person"], 1)
+        self.assertEqual(c["noun-stack"], 0)
+        lines = [f["line"] for f in reader_load.analyze(text, keep=set())["findings"]]
+        self.assertEqual(lines, [3])
 
     def test_line_numbers_match_the_source(self):
         text = "First line is fine.\n\nThis is the house the contractors built.\n"

@@ -12,9 +12,15 @@ these features more than human text does:
     noun-as-verb      a noun used as a verb ("calendar it", "footnote it")
     rare-word         a word that is rare in general English
     coinage           an invented hyphen compound ("reader-patience budget")
+    ai-phrase         a phrase that is common in AI text ("plays a pivotal role")
 
-The first three are structural. The last four are candidates: a reader of the
+The first three are structural. The last five are candidates: a reader of the
 report must judge each one, because the right answer depends on the audience.
+The paper does not measure ai-phrase. The list is references/ai-phrases.txt.
+
+In headings and table cells, the script checks only the wording: thing-as-person,
+noun-as-verb and ai-phrase. A heading or a cell can be a short label, so the
+script does not check its grammar.
 
 The paper measured rare word pairs with a trigram model over a human corpus.
 This script checks only single-word frequency and hyphen compounds, so it does
@@ -47,6 +53,7 @@ import sys
 
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_KEEP = os.path.join(SKILL_DIR, "keep-terms.txt")
+PHRASES = os.path.join(SKILL_DIR, "references", "ai-phrases.txt")
 # The transformer model parses reduced relatives and -s verbs ("promises",
 # "passes") much better, but it needs about 2.6 GB of RAM while it runs.
 DEFAULT_MODEL = os.environ.get("READER_LOAD_MODEL") or (
@@ -61,6 +68,7 @@ FEATURES = [
     ("noun-as-verb", "candidate"),
     ("rare-word", "candidate"),
     ("coinage", "candidate"),
+    ("ai-phrase", "candidate"),
 ]
 FEATURE_NAMES = [name for name, _ in FEATURES]
 
@@ -89,7 +97,7 @@ sneak lurk fight bite chew eat swallow gobble devour digest choke starve sleep
 wake breathe cry scream laugh smile sing dance bleed whisper shout yell beg plead
 hunt chase stalk sniff see hear feel listen suffer grumble nag sulk shrug sigh
 gossip judge envy dream imagine guess wonder celebrate mourn grieve whine moan
-bark growl live babysit rejoice
+bark growl live babysit rejoice survive earn
 """.split())
 # A verb with one of these children links the subject to a description
 # ("it feels slow"), which is normal for things.
@@ -249,8 +257,17 @@ def blocks(text):
             in_fence = not in_fence
             close()
             continue
-        if in_fence or not raw.strip() or HEADING.match(raw) or TABLE.match(raw):
+        if in_fence or not raw.strip():
             close()
+            continue
+        if HEADING.match(raw) or TABLE.match(raw):
+            close()
+            cells = raw.strip().strip("|").split("|") if TABLE.match(raw) else [raw.lstrip(" #")]
+            for cell in cells:
+                cell_text, positions, originals = clean_line(cell.strip())
+                if any(c.isalpha() for c in cell_text):
+                    result.append({"line": n, "text": cell_text, "label": True,
+                                   "placeholders": list(zip(positions, originals))})
             continue
         line = QUOTE.sub("", raw)
         if LIST_ITEM.match(line):
@@ -464,6 +481,49 @@ def coinages(sent, keep, lex):
         i = j + 1
 
 
+def load_phrases(path=PHRASES):
+    """Read the phrase list. Return (type, phrase, compiled pattern) for each line.
+
+    "a/b" matches either word, "word*" matches any ending, and "..." matches up
+    to six words.
+    """
+    phrases, kind = [], ""
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith("## "):
+                kind = line[3:]
+            if not line or line.startswith("#"):
+                continue
+            parts = []
+            for word in line.lower().split():
+                if word == "...":
+                    parts.append(r"(?:[^\s]+\s+){0,6}?")
+                    continue
+                options = "|".join(re.escape(w).replace(r"\*", r"[\w']*") for w in word.split("/"))
+                parts.append(f"(?:{options})" + r"[,:;]?\s+")
+            pattern = "".join(parts)
+            if pattern.endswith(r"[,:;]?\s+"):
+                pattern = pattern[:-len(r"[,:;]?\s+")]
+            phrases.append((kind, line, re.compile(r"(?<![\w-])" + pattern + r"(?![\w-])")))
+    return phrases
+
+
+def ai_phrases(sent, phrases, keep):
+    """Yield each listed phrase once. A longer match hides a shorter one inside it."""
+    text = sent.text.lower().replace("\u2019", "'")
+    hits = [(m.start(), m.end(), kind) for kind, _, rx in phrases for m in rx.finditer(text)]
+    taken = []
+    for start, end, kind in sorted(hits, key=lambda h: (h[0] - h[1], h[0])):
+        if any(start < e and s < end for s, e in taken) or kept(text[start:end], keep):
+            continue
+        taken.append((start, end))
+        span = sent.doc.char_span(sent.start_char + start, sent.start_char + end,
+                                  alignment_mode="expand")
+        if span is not None:
+            yield span, kind
+
+
 def render_token(tok):
     return "code" if is_placeholder(tok) else tok.text
 
@@ -477,6 +537,7 @@ def analyze(text, keep=None, model=DEFAULT_MODEL):
     findings, counts = [], {name: 0 for name in FEATURE_NAMES}
     info = {"object-relative-with-that": 0}
     words = sentences = 0
+    phrases = load_phrases()
     parts = blocks(text)
     for block, doc in zip(parts, nlp.pipe(b["text"] for b in parts)):
         for sent in doc.sents:
@@ -486,23 +547,28 @@ def analyze(text, keep=None, model=DEFAULT_MODEL):
             words += sum(1 for t in sent if t.is_alpha)
             line = block["line"] + block["text"].count("\n", 0, sent.start_char)
             found = []
-            for span, detail in noun_stacks(sent, keep):
-                found.append(("noun-stack", span, detail))
-            for span, detail in reduced_relatives(sent, info):
-                found.append(("reduced-relative", span, detail))
-            for span, detail in long_dependency(sent):
-                found.append(("long-dependency", span, detail))
+            label = block.get("label", False)
+            if not label:
+                for span, detail in noun_stacks(sent, keep):
+                    found.append(("noun-stack", span, detail))
+                for span, detail in reduced_relatives(sent, info):
+                    found.append(("reduced-relative", span, detail))
+                for span, detail in long_dependency(sent):
+                    found.append(("long-dependency", span, detail))
             for tok, detail in things_as_people(sent):
                 found.append(("thing-as-person", doc[tok.i:tok.i + 1], detail))
             as_verb = set()
             for tok, detail in nouns_as_verbs(sent, keep, lex):
                 as_verb.add(tok.i)
                 found.append(("noun-as-verb", doc[tok.i:tok.i + 1], detail))
-            for tok, detail in rare_words(sent, keep):
-                if tok.i not in as_verb:
-                    found.append(("rare-word", doc[tok.i:tok.i + 1], detail))
-            for span, detail in coinages(sent, keep, lex):
-                found.append(("coinage", span, detail))
+            if not label:
+                for tok, detail in rare_words(sent, keep):
+                    if tok.i not in as_verb:
+                        found.append(("rare-word", doc[tok.i:tok.i + 1], detail))
+                for span, detail in coinages(sent, keep, lex):
+                    found.append(("coinage", span, detail))
+            for span, kind in ai_phrases(sent, phrases, keep):
+                found.append(("ai-phrase", span, kind))
             for feature, span, detail in found:
                 counts[feature] += 1
                 findings.append({

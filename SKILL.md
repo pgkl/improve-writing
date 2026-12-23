@@ -21,11 +21,17 @@ LLM text often compresses the grammar instead of the content. It drops small wor
 | Full | The rewrite, the scripts and your own checks | The Python environment in `.venv` |
 | Light | The rewrite and your own checks. You do not run a script. | Nothing to install |
 
-Choose the mode in this order:
+Full is the default. Use Light only when the caller explicitly asks for Light mode. The caller is the user, or the agent that gives you this task.
 
-1. If the user asks for a mode, use it. "Quick", "no scripts" and "do not install anything" mean Light.
-2. If `.venv` exists and the scoring script runs without an error, use Full.
-3. If not, use Light. In the report, give the setup command for Full and the error, if there was one.
+Never change from Full to Light yourself. If `.venv` does not exist, or a script stops with an error, Full fails. Then do this:
+
+1. Stop. Do not give a rewrite, and do not change the input file.
+2. Tell the caller that Full mode failed and that the checks are not complete. Give the error text.
+3. Give the caller two options: fix the problem, or ask for Light mode explicitly. If `.venv` does not exist or a package is missing, the fix is the setup command (see "Commands").
+
+A result such as `RESULT: WORSE` or `RESULT: FAIL` is not a script error. It is a finding about the rewrite, and "Procedure" tells you what to do.
+
+An agent can ask for Light mode for its own task. That agent must tell its user that it used Light mode and that no script checked the text.
 
 Do not run the setup command unless the user asks for it or approves it. It downloads up to 1.5 GB.
 
@@ -44,7 +50,7 @@ For Full, follow "Commands" and "Procedure". For Light, follow "Light mode". The
 6. Fix each place that fails, and do step 5 again. Stop after round 3.
 7. If a claim is still lost or changed after round 3, and it is not under "Cut on purpose", keep the original.
 8. If the input was a file, write the kept text to that file. If the input was your last reply, give the kept text in your reply.
-9. Report in the light format (see "Report format"). Do not give a score, because no script measured the text.
+9. Report in the light format (see "Report format"). Always include the first line of that format. Do not give a score, because no script measured the text.
 
 ## Commands
 
@@ -141,6 +147,7 @@ The script marks four features as candidates: thing-as-person, noun-as-verb, rar
 For Full:
 
 ```
+mode: Full. Model: <model that the scoring script names>
 score: TOTAL_BEFORE -> TOTAL_AFTER findings (WORDS_BEFORE -> WORDS_AFTER words), ROUNDS rounds
 compare: <RESULT line>
 fidelity: <RESULT line>. Claim check: N claims, M missing
@@ -157,14 +164,13 @@ Proposed keep terms: <term> (<file>) | none
 For Light:
 
 ```
-mode: Light. No script ran. These are the agent's own checks. ROUNDS rounds
+mode: Light, because the caller asked for it. No script checked this text. ROUNDS rounds
 Claim check: N claims, M missing
 STE mode: Strict | STE-flavored | none (<reason>)
 unslop: N instances in the original, M left (<rule numbers of the instances left>)
 naturalness: N places changed | not run (Strict mode)
 Kept on purpose: <feature or rule> "<span>": <reason>    (one line each, or "none")
 Cut on purpose: "<sentence or phrase>": unslop rule N    (one line each, or "none")
-Setup for Full: <setup command> <error>    (only when Full is not available)
 ```
 
 ## Limits

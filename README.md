@@ -15,10 +15,12 @@ A skill that makes AI writing easier to read. It rewrites a text and checks the 
 
 | Mode | What it does | Set up |
 |---|---|---|
-| Light | The agent rewrites the text and checks it with the sub-skills. It runs no scripts. | None |
-| Full | The agent does the same work, and three scripts score the text, lint it and check the meaning. | Python and a language model |
+| Full (default) | The agent rewrites the text and checks it with the sub-skills. Three scripts also score the text, lint it and check the meaning. | Python and a language model |
+| Light | The agent does the same work without the scripts. | None |
 
-The agent uses Full when you completed the setup, and Light when you did not. You can also ask for a mode. Light is quicker to start. Full gives you a score and checks that do not depend on the agent.
+Full is the default. If Full cannot run, it stops and gives the error. It never changes to Light by itself. You can then fix the problem or ask for Light mode.
+
+Light is quicker to start, but the agent checks its own work. A Light report always says that no script checked the text. Full gives you a score and checks that do not depend on the agent.
 
 ## Set up Full mode
 

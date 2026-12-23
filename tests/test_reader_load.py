@@ -219,6 +219,7 @@ class Cli(unittest.TestCase):
         r = self.run_cli("--compare", before, after)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("RESULT: BETTER", r.stdout)
+        self.assertIn(f"model: {reader_load.DEFAULT_MODEL}", r.stdout)
 
     def test_compare_worse_exits_one(self):
         before = self.write("The fix for the slow test suite landed yesterday.\n")

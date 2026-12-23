@@ -615,6 +615,7 @@ def main(argv):
                 print(json.dumps({"before": before, "after": after, "result": result,
                                   "worse": worse}, indent=2))
             else:
+                print(f"model: {args.model}")
                 print(f"{'Feature':<18}{'Before':>7}{'After':>7}{'Change':>8}")
                 for name, b, a in rows:
                     print(f"{name:<18}{b:>7}{a:>7}{a - b:>+8}")
@@ -634,6 +635,7 @@ def main(argv):
     if args.json:
         print(json.dumps(report, indent=2))
     else:
+        print(f"model: {args.model}")
         print_report(report, "stdin" if args.path == "-" else args.path)
     return 0
 
